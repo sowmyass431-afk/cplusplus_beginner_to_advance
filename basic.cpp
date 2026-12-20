@@ -364,3 +364,131 @@ Therefore, it is a compound expression.
 */
 
 
+
+
+
+
+
+
+// Developing your first program
+
+
+//GOOD PRACTICE
+/*
+#include<iostream>
+int main()
+{
+    std::cout<<"Ennter an integer number :"<<'\n';
+
+    int x{};
+
+    std::cin>>x;//storing and recieving 
+    
+    std::cout<<"double the number is :"<<x*2<<'\n';//displaying and calculation result
+
+
+}
+*/
+
+
+
+// BAD PRACTICE
+/*
+The not-good solution
+
+#include <iostream>
+
+// worst version
+int main()
+{
+	std::cout << "Enter an integer: ";
+
+	int num{ };
+	std::cin >> num;
+
+	num = num * 2; // double num's value, then assign that value back to num
+
+	std::cout << "Double that number is: " << num << '\n';
+
+	return 0;
+}
+*/
+
+
+
+
+//introductions to functions
+/*
+#include <iostream>
+
+void greet()
+{
+    std::cout << "Hello! Welcome to C++\n";
+}
+
+void showGoal()
+{
+    std::cout << "My goal is to become a software engineer\n";
+}
+
+int main()
+{
+    std::cout << "Starting program\n";
+
+    greet();
+    showGoal();
+    greet();
+
+    std::cout << "Ending program\n";
+
+    return 0;
+}
+*/
+
+
+
+
+// Function return values (value-returning functions)
+/*
+#include<iostream>
+int square(){
+    int x{},y{};
+    std::cout<<"Enter a number\n";
+    std::cin>>x>>y;
+    int result=x+y;
+     return result;
+
+}
+int main()
+{
+    std::cout<<"Starting\n";
+    int answer({square()});
+    std::cout<<"The answer is : "<<answer;
+    return 0;
+}
+*/
+
+
+
+//  Void functions (non-value returning functions)
+/*
+#include<iostream>
+void name(){
+    std::cout<<"cpluscplus langauage\n";
+
+}
+void show_name(){
+    std::cout<<"from learning websites";
+    // return 5;//error because void is there
+}
+
+int main(){
+    name();
+    show_name();
+    // std::cout<<show_name();//it will show error
+}
+*/
+
+
+// Introduction to function parameters and arguments
+
