@@ -490,5 +490,167 @@ int main(){
 */
 
 
+
+
+
+
 // Introduction to function parameters and arguments
+
+// You can directly pass one function's returned value into another function.
+/*
+#include<iostream>
+int get_number(){
+    return 10;
+}
+void printNumber(int x){
+    std::cout<<x*2;
+}
+int main(){
+    printNumber((get_number()));
+    return 0;
+}
+*/
+
+
+
+/*
+#include<iostream>
+int double_num(int x){
+    return x*2;
+}
+
+int main(){
+    int num{};
+    std::cout<<"Enter an number\n";
+    std::cin>>num;
+    // double_num(num); if we dont put std::cout printing output it doesnt print
+    std::cout<<double_num(num);
+    return 0;
+}
+*/
+
+
+/*
+#include<iostream>
+
+int add(int x,int y){
+   return x+y;
+}
+int main(){
+
+    std::cout<<add(6,7);
+    return 0;
+
+}
+*/
+
+
+
+
+
+//Introduction to local scope
+
+
+/*
+#include<iostream>
+void showNumber(int x){
+    int y{5};
+    std::cout<<"function is starting\n";
+    std::cout<<"the x value is "<<x<<std::endl;
+    std::cout<<"The value of y is "<<y<<std::endl;
+    x=100; 
+}
+int main(){
+    int x{78};
+    int y{890};
+    showNumber(x);
+    std::cout<<"Inside main\n";
+    std::cout<<"x="<<x<<"\n";
+    std::cout<<"y="<<y<<"\n";
+    return 0;
+}*/
+
+
+//why functions are imporatnt and how to use them effectively
+
+
+/*
+#include<iostream>
+int get_number(){
+    int num{};
+    std::cout<<"Enter an number ";
+    std::cin>>num;
+    return num;
+}
+    int calculate_dub_num(int num){
+        return num*2;
+
+    }
+    void print_result(int resul){
+        std::cout<<"The result is "<<resul<<'\n';
+
+    }
+    int main(){
+        int number{get_number()};
+        int result{calculate_dub_num(number)};
+        print_result(result);
+        return 0;
+    }
+*/
+
+/*
+Write these 8 points:
+1. Functions divide large programs into smaller, manageable tasks.
+2. Organization – makes code easier to understand.
+3. Reusability – write once, call multiple times.
+4. Testing – smaller functions are easier to test and debug.
+5. Extensibility – modify code in one place.
+6. Abstraction – use a function without knowing its internal implementation.
+7. A function should generally perform one task.
+8. Refactoring – splitting or restructuring code to improve readability and maintainability.
+*/
+
+
+
+
+
+
+
+
+//  Forward declarations and definitions
+
+/*
+1. Forward declaration: Tells the compiler about a function before its definition.
+2. Function prototype: Another name for a function declaration.
+3. Syntax: int add(int x, int y);
+4. A function declaration has no body and ends with a semicolon.
+5. A function definition contains the actual function body.
+6. Forward declarations allow functions to be called before their definitions.
+7. Declaration tells the compiler; definition provides implementation.
+8. A missing function definition can cause a linker error if the function is called.
+9. ODR: One Definition Rule – avoid defining the same function or variable twice in the same scope.
+*/
+
+
+#include <iostream>
+
+// Forward declaration/function prototype/functionṇ declaration
+int multiply(int x, int y);
+
+int main()
+{
+    int result{ multiply(5, 4) };//function call
+
+    std::cout << "Result: " << result << '\n';
+
+    return 0;
+}
+
+// Function definition
+int multiply(int x, int y)
+{
+    return x * y;
+}
+
+
 
