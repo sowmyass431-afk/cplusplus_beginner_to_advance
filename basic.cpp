@@ -632,9 +632,11 @@ Write these 8 points:
 */
 
 
-#include <iostream>
+// #include <iostream>
 
 // Forward declaration/function prototype/functionṇ declaration
+
+/*
 int multiply(int x, int y);
 
 int main()
@@ -651,6 +653,373 @@ int multiply(int x, int y)
 {
     return x * y;
 }
+*/
+
+
+
+
+
+
+// Programs with multiple code files
+
+
+
+
+/*
+
+#include<iostream>
+
+int multiply(int x,int y);
+int main()
+{
+    int result {multiply(10,6)};
+    std::cout<<"The Result is "<<result;
+    return 0;//To tell th ec omplikler to suceesfully done(0 has 2 meaning success and failure)
+}
+
+*/
+
+
+
+
+
+
+
+
+
+// Naming collisions and an introduction to namespaces
+
+
+/*
+
+#include<iostream>
+
+using namespace std;
+
+
+namespace calculate{
+    int double_num(){
+    int value_a{};
+    cout<<"Enter an number\n";
+    cin>>value_a;
+    return value_a*2;
+    }
+}
+namespace calculates{
+    int double_num(){
+    int value_a{};
+    cout<<"Enter an number\n";
+    cin>>value_a;
+    return value_a*3;
+    }
+
+}
+
+
+int main(){
+    int double_nums{calculate::double_num()};
+    cout<<"The double number is "<<double_nums<<endl;
+    
+    int trice_num{calculates::double_num()};
+    cout<<"the trice number is "<<trice_num;
+       return 0;                         //   1112 |     operator>>(_Istream&& __is, _Tp&& __x) operator 0  doent written thats y error
+    
+}
+
+*/
+
+/*
+Write these 8 points:
+1. Naming collision: Two identifiers have the same name and cause ambiguity.
+2. Scope: Region of code where an identifier can be accessed.
+3. Namespace: A named scope used to organize identifiers and prevent naming collisions.
+4. Global namespace: Namespace containing names declared outside other namespaces, classes and functions.
+5. std: Standard namespace containing C++ standard library names.
+6. ::: Scope resolution operator.
+7. Qualified name: Name accessed using a namespace prefix, e.g. std::cout.
+8. Best practice: Prefer std::cout instead of using namespace std;
+*/
+
+
+
+
+
+
+
+//using namespace avoid std (std also one of the name space)
+
+
+/*
+#include <iostream>
+
+using namespace std;//but this is avoid it introduce naming conflict
+
+int main()
+{
+    cout << "Hello\n";
+    return 0;
+}
+
+*/
+
+
+
+
+
+
+
+
+
+
+
+
+//  Introduction to the preprocessor
+
+// Remember: Breaking a naming convention doesn't cause a compiler error. Breaking an actual language rule can.
+
+#include<iostream>
+
+#define MY_NAME "Sowmya S S"
+
+#define SHOW_MESSAGE
+
+int main()
+{
+     std::cout << "My Name is : " << MY_NAME << '\n';
+
+     #ifndef SHOW_MESSAGE
+
+     std::cout<<"this will not print \n";
+
+     #endif
+
+     #ifndef SHOW_MESSAGE_1
+
+     std::cout<<"This will  print"<<'\n';
+     
+     #endif
+     
+ #if 0
+
+ std::cout<<"This message will not appear";
+
+ #endif 
+  
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//notes
+/*
+1. What is a preprocessor?
+A preprocessor is a program that processes your C++ source file before compilation.
+
+The order is:
+Source code (.cpp)
+
+Preprocessor
+
+Processes directives such as #include and #define
+
+Translation unit
+
+Compiler
+
+Object files → Linker → Executable
+
+
+A translation unit is usually one .cpp file together with all the header files it includes.
+2. Preprocessor directives
+Directives are instructions that:
+- Start with #.
+- End with a newline, not a semicolon.
+- Tell the preprocessor to perform a task.
+Examples: #include, #define, #ifdef.
+
+Important: using namespace std; is a using-directive, not a preprocessor directive.
+3. #include
+You have already used this:
+#include <iostream>
+
+
+The preprocessor replaces this directive with the contents of the included file.
+
+That's how your program gets access to features such as std::cout and std::cin.
+4. #define — Macros
+A macro is a rule that replaces text before compilation.
+
+Example:
+#include <iostream>
+
+#define MY_NAME "Sowmya"
+
+int main()
+{
+    std::cout << MY_NAME << '\n';
+    return 0;
+}
+
+
+The preprocessor replaces MY_NAME with "Sowmya".
+
+Output:
+Sowmya
+
+
+Important points:
+- Macro names are conventionally uppercase.
+- Don't put a semicolon after #define.
+- Avoid macros with replacement text when possible; normal C++ features are usually safer.
+5. Conditional compilation
+This lets you include or exclude code before compilation.
+
+#ifdef — compile the code if the macro is defined.
+#define PRINT_JOE
+
+#ifdef PRINT_JOE
+    std::cout << "Joe\n";
+#endif
+
+
+Output: Joe
+
+#ifndef — compile the code if the macro is NOT defined.
+#ifndef PRINT_BOB
+    std::cout << "Bob\n";
+#endif
+
+
+If PRINT_BOB has not been defined, it prints Bob.
+
+#endif — marks the end of the conditional section.
+6. #if 0 and #if 1
+These are useful for temporarily disabling or enabling blocks of code.
+#if 0
+    std::cout << "This will not compile\n";
+#endif
+
+
+- #if 0 → excludes the block.
+- #if 1 → includes the block.
+Useful when temporarily disabling code containing multi-line comments.
+7. Scope of #define
+Important difference from normal C++ variables:
+
+The preprocessor processes directives from top to bottom, file by file. It doesn't understand C++ function scopes.
+
+For example:
+void foo()
+{
+#define MY_NAME "Sowmya"
+}
+
+int main()
+{
+    std::cout << MY_NAME;
+}
+
+
+Even though #define appears inside foo(), the macro is available later in that same file.
+
+A macro defined in main.cpp does not automatically affect function.cpp. Each source file is preprocessed separately.
+Notebook notes
+Write these 9 points:
+1. Preprocessor processes source code before compilation.
+2. Translation unit = .cpp file + included header files.
+3. Preprocessor directives start with # and end with a newline.
+4. #include inserts the contents of an included file.
+5. #define creates a macro for text replacement.
+6. Macro names are conventionally uppercase with underscores.
+7. #ifdef checks whether a macro is defined.
+8. #ifndef checks whether a macro is not defined.
+9. #if 0 excludes code; #if 1 includes code.
+
+*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
