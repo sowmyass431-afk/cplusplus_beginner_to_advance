@@ -777,6 +777,9 @@ int main()
 
 // Remember: Breaking a naming convention doesn't cause a compiler error. Breaking an actual language rule can.
 
+
+
+/*
 #include<iostream>
 
 #define MY_NAME "Sowmya S S"
@@ -807,36 +810,22 @@ int main()
   
 }
 
+*/
 
 
+/*
+#include<iostream>
 
+void foo()
+{
+#define MY_NAME "Sowmya"
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+int main()
+{
+    std::cout << MY_NAME;
+}
+*/
 
 
 
@@ -974,6 +963,275 @@ Write these 9 points:
 
 
 
+
+
+
+// Header guards in C++
+
+
+/*
+#include <iostream>
+#include "add.h"
+#include "add.h"
+
+int main()
+{
+    std::cout << add(10, 20);
+    return 0;
+}
+*/
+
+
+//instead of this we can use
+
+
+/*
+1. add.h
+#pragma once
+
+int add(int x, int y);
+
+
+That's all. Remove the traditional header guard.
+2. add.cpp
+#include "add.h"
+
+int add(int a, int b)
+{
+    return a + b;
+}
+
+
+3. basic.cpp
+#include <iostream>
+#include "add.h"
+#include "add.h"
+
+int main()
+{
+    std::cout << add(10, 20);
+    return 0;
+}
+
+
+4. Compile and run
+g++ basic.cpp add.cpp -o program.exe
+.\program.exe
+
+*/
+
+
+
+
+/*
+Header guards in C++
+Today you're learning how to prevent the same header file's contents from being included multiple times in one source file.
+1. What is the problem?
+Suppose you have three files:
+- square.h
+- wave.h
+- main.cpp
+Without a guard, the contents of square.h can be copied twice into main.cpp. If those contents contain a function definition, you get a redefinition error.
+2. What is a header guard?
+A header guard is a preprocessor mechanism that prevents repeated inclusion of the same header's contents within one translation unit.
+#ifndef ADD_H
+#define ADD_H
+
+int add(int x, int y);
+
+#endif
+Directive	Meaning
+#ifndef ADD_H	If ADD_H is not defined
+#define ADD_H	Define ADD_H
+int add(...)	Include this declaration
+#endif	End the condition
+3. How does it actually work?
+First inclusion
+Is ADD_H defined?
+No
+#define ADD_H
+Header contents included
+Second inclusion
+Is ADD_H defined?
+Yes
+Header contents skipped
+Think of ADD_H as a flag that tells the preprocessor: "This header has already been included."
+4. Practical program — three files
+add.h
+#ifndef ADD_H
+#define ADD_H
+
+int add(int x, int y);
+
+#endif
+add.cpp
+#include "add.h"
+
+int add(int x, int y)
+{
+    return x + y;
+}
+main.cpp
+#include <iostream>
+#include "add.h"
+#include "add.h"
+
+int main()
+{
+    std::cout << add(10, 20);
+    return 0;
+}
+Notice that I intentionally included add.h twice. The header guard prevents its contents from being processed twice.
+
+Compile:
+g++ -std=c++23 -Wall -Wextra *.cpp -o program.exe
+.\program.exe
+Output:
+30
+5. Alternative — #pragma once
+Instead of writing three directives, you can write:
+#pragma once
+
+int add(int x, int y);
+Traditional header guard	#pragma once
+Standard C++ preprocessor directives	Compiler-supported extension
+More lines	One line
+Requires a unique macro name	No macro name needed
+Both work with your GCC compiler. Learn traditional guards first so you understand the mechanism.
+6. Important limitation
+Header guards prevent repeated inclusion within one translation unit, not across all .cpp files.
+
+If you put an ordinary non-inline function definition in a header and include it in two .cpp files, you can still get a multiple-definition linker error.
+
+For now, follow this rule:
+- .h → declarations and header guards.
+- .cpp → function definitions.
+7. Short notebook notes
+- Header guard = include guard.
+- Prevents repeated inclusion of header contents.
+- Uses #ifndef, #define, #endif.
+- Guard names should be unique.
+- #pragma once is an alternative.
+- Header guards do not solve every multiple-definition error.
+Your practical task: Create add.h, add.cpp, and main.cpp yourself. Include add.h three times in main.cpp and check whether the program still runs.*/
+
+
+
+
+
+
+
+
+
+
+
+
+//  How to design your first programs
+
+
+
+/*
+How to design your first programs
+The main lesson: plan what your program should do before you start writing C++. Break the problem into small tasks, put them in order, then implement and test one at a time. Pasted text(20261226-062448).txt
+
+The 5 design steps
+Step	What you do
+1. Define your goal	Describe what the user should be able to do in one or two sentences.
+2. Define requirements	List what the program must do and any constraints. Focus on what, not how.
+3. Choose tools and a backup plan	Decide where you'll run it, what tools you'll use and how you'll back up your code.
+4. Break down the problem	Split difficult tasks into smaller tasks that can become functions.
+5. Order the tasks	Decide which task must happen first, second and so on.
+Pasted text(20261226-062448).txt
+Top-down vs. bottom-up
+- Top-down: Start with the whole problem and split it into smaller tasks.
+- Bottom-up: Start with small tasks and group related ones into larger tasks. Pasted text(20261226-062448).txt
+For the lesson’s calculator example, the top-down plan looks like this:
+Calculator
+├── Get first numberzzzz
+├── Get operation
+├── Get second number
+├── Calculate result
+└── Print result
+
+
+How to start coding
+First, outline main() with comments. You don't need to implement everything yet. Pasted text(20261226-062448).txt
+
+int main()
+{
+    // Get first number
+    // Get operation
+    // Get second number
+    // Calculate result
+    // Print result
+
+    return 0;
+}
+
+
+Then implement the first task. For each function:
+1. Decide its inputs and return type.
+2. Write the function.
+3. Compile and test it.
+4. Move to the next task. Pasted text(20261226-062448).txt
+Short notebook notes
+- Start with a simple working version.
+- Add features gradually.
+- Test each piece before moving on.
+- Back up code somewhere other than the same storage device.
+- Make code easy to maintain before worrying about small performance improvements. 
+
+
+
+*/
+
+
+
+
+
+
+
+
+
+
+
+
+// C++ summary and quiz
+
+
+
+
+/*
+This chapter is about functions, parameters, return values, scope, multiple files and header files.
+
+The three quiz questions build on the same program. Try them in order rather than writing three completely different programs. Pasted text(20261226-064038).txt
+
+1. What you learned
+Concept	Simple meaning
+Function	A reusable block of code that performs a task.
+Function call	Asking the program to execute a function.
+Caller	The function that calls another function.
+Callee	The function being called.
+Return type	The type of value a function returns.
+Return value	The actual value sent back to the caller.
+void	The function does not return a value.
+Parameter	A variable that receives a value inside a function.
+Argument	The actual value passed to a function.
+Pass by value	Passing a copy of a value to a parameter.
+Early return	Returning before the last statement of a function.
+Local variable	A variable defined inside a function or block.
+Scope	Where a variable can be accessed by its name.
+Lifetime	How long a variable exists during execution.
+DRY	Don't Repeat Yourself.
+Forward declaration	Telling the compiler about a function before its definition.
+Header file	A file commonly used to share declarations.
+Header guard	Prevents repeated inclusion of a header in the same translation unit.
+Namespace	Groups names to help avoid naming collisions.
+Preprocessor	Processes directives such as #include before compilation.
+These are the main concepts from the chapter review. Pasted text(20261226-064038).txt
+
+
+*/
 
 
 
