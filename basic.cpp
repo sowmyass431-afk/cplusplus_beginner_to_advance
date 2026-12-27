@@ -1243,6 +1243,189 @@ These are the main concepts from the chapter review. Pasted text(20261226-064038
 
 
 
+// Syntax and Semantic Errors
+
+
+/*
+This lesson teaches you two major types of programming errors and how to identify them.
+
+The important point: Not every error means your code is written incorrectly according to C++ syntax. Sometimes the code compiles successfully but produces the wrong result.
+1. Syntax errors
+Meaning: You broke the grammar or structure of C++.
+
+Think of it like writing an English sentence with incorrect grammar.
+
+Examples:
+
+Wrong:
+int main()
+{
+    std::cout << "Hello"
+    return 0;
+}
+
+
+Problem: Missing semicolon after std::cout.
+
+Correct:
+int main()
+{
+    std::cout << "Hello";
+    return 0;
+}
+
+
+Other common syntax errors:
+Mistake	Example
+Missing semicolon	int x = 10
+Missing bracket	int main(
+Invalid variable name	int 1number;
+Invalid operator	x +++ y
+Compiler catches these
+The compiler reports errors so you can correct them.
+2. Semantic errors
+Meaning: Your code may follow C++ syntax, but something is wrong with its meaning or behavior.
+
+There are two important situations.
+A. Compile-time semantic errors
+The compiler catches certain rule violations.
+
+Example:
+int main()
+{
+    int x = 10;
+
+    5 = x;
+
+    return 0;
+}
+
+
+Why is this wrong?
+
+You cannot assign a value to the literal 5. You can assign a value to a variable.
+
+Another example:
+int main()
+{
+    return "hello";
+}
+
+
+The function expects an int, but you're returning a string literal.
+B. Runtime semantic errors
+The program compiles, but something goes wrong when it runs.
+
+Example 1: Division by zero
+int main()
+{
+    int a{10};
+    int b{0};
+
+    std::cout << a / b;
+
+    return 0;
+}
+
+
+This invokes undefined behavior for integer division.
+
+Example 2: Wrong calculation
+int add(int x, int y)
+{
+    return x - y; 
+}
+
+
+You intended addition but accidentally used subtraction.
+
+Calling:
+std::cout << add(5, 3);
+
+
+Output:
+2
+
+
+Expected output:
+8
+
+
+The code compiles, but the logic is incorrect.
+
+Example 3: Unreachable code
+int main()
+{
+    return 0;
+
+    std::cout << "Hello";
+}
+
+
+The print statement never executes because the function already returned.
+3. Syntax vs Semantic errors
+Feature	Syntax error	Semantic error
+Meaning	Incorrect C++ grammar	Incorrect meaning or behavior
+Compiler detects it?	Yes	Some types
+Program compiles?	Usually no	Sometimes yes
+Example	Missing ;	Using - instead of +
+4. Practical exercise
+Try these three examples in VS Code.
+
+Exercise 1 – Syntax error
+#include <iostream>
+
+int main()
+{
+    std::cout << "Hello"
+    return 0;
+}
+
+
+Find and fix the error.
+
+Exercise 2 – Semantic error
+#include <iostream>
+
+int main()
+{
+    int age{20};
+
+    10 = age;
+
+    return 0;
+}
+
+
+Why does this fail?
+
+Exercise 3 – Logic error
+#include <iostream>
+
+int multiply(int a, int b)
+{
+    return a + b;
+}
+
+int main()
+{
+    std::cout << multiply(5, 3);
+    return 0;
+}
+
+
+It prints 8, but we expected 15. Fix it.
+5. Remember these three things
+- Syntax error: You wrote invalid C++.
+- Semantic error: Your code violates a rule or doesn't mean/do what you intended.
+- Debugging: Finding and fixing errors in your program.
+
+
+*/
+
+
+
+
 
 
 
