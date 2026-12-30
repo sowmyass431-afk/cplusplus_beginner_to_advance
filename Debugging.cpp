@@ -538,6 +538,7 @@ Main idea: A debugger lets you see the current value of a variable while your pr
 */
 
 //EX:
+/*
 #include <iostream>
 
 int main()
@@ -588,3 +589,154 @@ If x = 6, the Watch window displays 8.
 - Hover: Quickly inspect a variable's current value.
 - Break when value changes: Stop execution whenever a variable changes. This feature depends on debugger support; don't worry about it yet.
 */
+
+
+
+
+
+
+// Using an integrated debugger: The Call Stack
+
+
+
+// Main idea: The Call Stack shows which functions called other functions and which function is currently executing.
+
+
+/*
+How to see this in your VS Code
+
+
+
+1. Open the example program.
+2. Put a breakpoint inside function a() at std::cout.
+3. Put another breakpoint inside function b() at std::cout.
+4. Press F5.
+5. Look at the left sidebar.
+6. Find CALL STACK.
+7. Expand it if necessary.
+Now observe which functions appear as you press F5 and reach each breakpoint.
+
+
+5. Important terms
+Term	                   Meaning
+Call Stack	       List of active function calls
+Stack Frame	       Information about one active function call
+Caller	           Function that calls another function
+Callee	           Function being called
+Return	           Function finishes and goes back to its caller
+
+6. Remember this
+
+- New function call → Added to the top of the Call Stack.
+- Function returns → Removed from the Call Stack.
+- Top entry → Currently executing function.
+- Bottom entry → Usually main() in a normal program.
+*/
+
+
+//ex:
+/*
+#include <iostream>
+
+void a()
+{
+    std::cout << "a() called\n";
+}
+
+void b()
+{
+    std::cout << "b() called\n";
+    a();
+}
+
+int main()
+{
+    a();
+    b();
+
+    return 0;
+}
+    */
+
+
+
+
+
+
+
+
+// Finding issues before they become problems
+
+
+
+// Find mistakes early, before they become difficult to fix.
+
+/*
+1. How to avoid errors
+The tutorial recommends:
+1. Follow good programming practices.
+2. Don't code when tired or frustrated.
+3. Understand common mistakes.
+4. Avoid very long functions.
+5. Prefer the C++ standard library when possible.
+6. Write useful comments.
+7. Start with simple solutions.
+8. Write readable code instead of clever code
+
+
+
+
+2. Refactoring
+Meaning: Changing the structure of your code without changing what the program does.
+
+Why? Smaller functions are easier to understand and maintain.
+
+Important: Change program behaviour OR restructure the code, then test it. Don't do both together.
+
+
+3. Defensive programming
+Meaning: Expect possible mistakes from users and handle them safely.
+
+4. Testing functions
+Testing means checking whether your function produces the expected result.
+Here, testadd() checks the add() function with different inputs.
+//EX:...
+This is a basic form of unit testing.
+
+
+5. Constraints: assert and static_assert
+Sometimes a function expects certain conditions.
+
+Example: A factorial function expects a non-negative number.
+
+Constraints help check whether those expectations are satisfied.
+
+The tutorial introduces:
+- assert
+- static_assert
+You will study these properly in lesson 9.6. No need to learn their implementation now.
+6. Static analysis tools
+Meaning: Tools that inspect your source code to identify potential problems without running the program.
+
+Examples:
+Tool	Purpose
+Compiler warnings	Find common coding mistakes
+clang-tidy	Analyse C++ code
+cppcheck	Find potential errors
+cpplint	Check coding style
+SonarLint	Identify code quality issues
+Your compiler already performs some basic static analysis.
+
+You are already using strict compiler warnings in your C++ setup, so continue with those.
+
+
+
+7. Important vocabulary
+Term	Simple meaning
+Semantic error	Code runs but does something incorrect
+Refactoring	Improving code structure without changing behaviour
+Defensive programming	Anticipating misuse and handling it
+Unit testing	Testing individual functions
+Constraints	Checking assumptions or conditions
+Static analysis	Checking code without executing it
+Compiler warning	Compiler reports a possible problem*/
