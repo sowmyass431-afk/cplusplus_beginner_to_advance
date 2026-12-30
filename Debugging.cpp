@@ -449,8 +449,18 @@ Optional
 - Configuring external logging libraries.
 */
 
+
+
+
+
+
+
+
 // Using an integrated debugger: Stepping
 
+
+//ex: start debug this//
+/*
 #include <iostream>
 int multiply(int a, int b)
 {
@@ -466,3 +476,115 @@ int main()
     std::cout << "The answer is : " << answer;
     return 0;
 }
+*/
+
+
+//notes
+/*
+Using an Integrated Debugger: Stepping
+Simple notes for VS Code:
+1. Program state: Current values of variables, active functions and execution position.
+2. Debugger: A tool to pause, control and inspect a running program.
+3. Stepping: Running code one statement at a time.
+4. Step Into (F11): Enter a function and execute it line by line.
+5. Step Over (F10): Execute a function without entering it.
+6. Step Out (Shift + F11): Finish the current function and return to the caller.
+7. Step Back: Move backwards to a previous program state (not supported by every debugger).
+8. Overstep: Accidentally move past the line you wanted to inspect. Restart debugging.
+*/
+
+
+
+
+
+
+// Using an Integrated Debugger: Running and Breakpoints****
+
+/*
+Simple notes (VS Code)
+1. Run to Cursor: Runs the program until the line where you right-click, then pauses.
+2. Continue (F5): Resumes execution until the program ends or another breakpoint is reached.
+3. Start (F5): Starts a new debugging session from the beginning.
+4. Breakpoint (F9): A marker that tells the debugger to pause at a particular line.
+5. Set Next Statement (Jump to Cursor): Changes the next line of execution without undoing previous variable changes.
+*/
+
+//ex: to debug
+/*
+#include<iostream>
+void  printValue(int value){
+    std::cout<<"the value is : "<<value<<'\n';
+
+}
+
+int main(){
+    
+    printValue(5);
+    printValue(6);
+    printValue(7);
+  return 0;
+}
+*/
+
+
+
+
+
+// Watching variables (Simple notes) ****
+
+
+/*
+Main idea: A debugger lets you see the current value of a variable while your program is running, without adding extra cout statements.
+*/
+
+//EX:
+#include <iostream>
+
+int main()
+{
+    int x{1};
+    std::cout << x << ' ';
+
+    x = x + 2;
+    std::cout << x << ' ';
+
+    x = x + 3;
+    std::cout << x << ' ';
+
+    return 0;
+}
+
+
+/*
+2. Three ways to watch a variable
+1. Hover: Move your mouse over x while debugging. VS Code shows its current value.
+2. Watch window: Add x to the Watch section. Its value updates as you step through the program.
+3. Locals: See all local variables currently available in the function.
+
+Follow these steps:
+1. Open the example program in VS Code.
+2. Put a breakpoint on x = x + 2; by clicking beside its line number or pressing F9.
+3. Press F5 to start debugging.
+4. The yellow arrow stops at the breakpoint.
+5. Look at the left sidebar and find VARIABLES.
+6. Expand Locals. You should see x = 1.
+7. Find WATCH in the same sidebar.
+8. Click the + icon and type x. Press Enter.
+Now press F10 to execute one line at a time and watch x change.
+4. Understand the values
+Program stage	Value of x
+int x{1};	1
+x = x + 2;	3
+x = x + 3;	6
+5. Watch expressions
+You can also type an expression in the Watch section:
+x + 2
+
+
+If x = 6, the Watch window displays 8.
+6. Important terms
+- Watch: Monitor selected variables or expressions.
+- Locals: View local variables in the current function.
+- Hover: Quickly inspect a variable's current value.
+- Break when value changes: Stop execution whenever a variable changes. This feature depends on debugger support; don't worry about it yet.
+*/
